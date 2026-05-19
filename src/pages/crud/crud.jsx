@@ -1,218 +1,172 @@
 import { useState } from "react";
-
 import {
   Button,
   TextField,
   Typography,
   Card,
   CardContent,
+  Grid,
+  Divider,
 } from "@mui/material";
 
 export default function Crud() {
-
   const [nombre, setNombre] = useState("");
   const [puesto, setPuesto] = useState("");
   const [correo, setCorreo] = useState("");
 
   const [empleados, setEmpleados] = useState([]);
-
   const [editando, setEditando] = useState(false);
-
-  const [indiceEditar, setIndiceEditar] =
-    useState(null);
+  const [indiceEditar, setIndiceEditar] = useState(null);
 
   const guardarEmpleado = () => {
-
-    if (
-      nombre === "" ||
-      puesto === "" ||
-      correo === ""
-    ) {
+    if (!nombre || !puesto || !correo) {
       alert("Todos los campos son obligatorios");
       return;
     }
 
-    const nuevoEmpleado = {
-      nombre,
-      puesto,
-      correo,
-    };
+    const nuevoEmpleado = { nombre, puesto, correo };
 
-    // EDITAR
     if (editando) {
-
       const copia = [...empleados];
-
       copia[indiceEditar] = nuevoEmpleado;
-
       setEmpleados(copia);
-
       setEditando(false);
-
       setIndiceEditar(null);
-
     } else {
-
-      // CREAR
-      setEmpleados([
-        ...empleados,
-        nuevoEmpleado,
-      ]);
-
+      setEmpleados([...empleados, nuevoEmpleado]);
     }
 
     setNombre("");
     setPuesto("");
     setCorreo("");
-
   };
 
-  // ELIMINAR
   const eliminarEmpleado = (index) => {
-
-    const confirmar = window.confirm(
-      "¿Deseas eliminar este empleado?"
-    );
-
-    if (confirmar) {
-
-      const nuevosEmpleados =
-        empleados.filter(
-          (_, i) => i !== index
-        );
-
-      setEmpleados(nuevosEmpleados);
-
+    if (window.confirm("¿Deseas eliminar este empleado?")) {
+      setEmpleados(empleados.filter((_, i) => i !== index));
     }
-
   };
 
-  // EDITAR
-  const editarEmpleado = (
-    empleado,
-    index
-  ) => {
-
+  const editarEmpleado = (empleado, index) => {
     setNombre(empleado.nombre);
-
     setPuesto(empleado.puesto);
-
     setCorreo(empleado.correo);
-
     setEditando(true);
-
     setIndiceEditar(index);
-
   };
 
   return (
-
-    <div style={{ padding: "20px" }}>
-
-      <Typography variant="h3" mb={3}>
-        Empleados EduAccess
+    <div style={{ padding: 30, background: "#f4f6f8", minHeight: "100vh" }}>
+      
+      {/* HEADER */}
+      <Typography variant="h4" fontWeight="bold" gutterBottom>
+        Panel de Empleados
       </Typography>
-<Typography variant="h5" mb={3}>
-        Registra nuevo empleado
+      <Typography variant="subtitle1" color="text.secondary" mb={3}>
+        Gestión de personal EduAccess
       </Typography>
-      <Card sx={{ p: 3, mb: 4 }}>
 
-        <TextField
-          fullWidth
-          label="Nombre"
-          value={nombre}
-          onChange={(e) =>
-            setNombre(e.target.value)
-          }
-          sx={{ mb: 2 }}
-        />
-
-        <TextField
-          fullWidth
-          label="Puesto"
-          value={puesto}
-          onChange={(e) =>
-            setPuesto(e.target.value)
-          }
-          sx={{ mb: 2 }}
-        />
-
-        <TextField
-          fullWidth
-          label="Correo"
-          value={correo}
-          onChange={(e) =>
-            setCorreo(e.target.value)
-          }
-          sx={{ mb: 2 }}
-        />
-
-        <Button
-          variant="contained"
-          onClick={guardarEmpleado}
-        >
-
-          {editando
-            ? "Actualizar"
-            : "Guardar"}
-
-        </Button>
-
-      </Card>
-
-      {empleados.map((empleado, index) => (
-
-        <Card
-          key={index}
-          sx={{ mb: 2 }}
-        >
-
-          <CardContent>
-
-            <Typography variant="h6">
-              {empleado.nombre}
+      <Grid container spacing={3}>
+        
+        {/* FORMULARIO */}
+        <Grid item xs={12} md={4}>
+          <Card sx={{ p: 3, borderRadius: 3 }}>
+            <Typography variant="h6" mb={2}>
+              {editando ? "Editar empleado" : "Nuevo empleado"}
             </Typography>
 
-            <Typography>
-              Puesto: {empleado.puesto}
-            </Typography>
+            <TextField
+              fullWidth
+              label="Nombre"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              sx={{ mb: 2 }}
+            />
 
-            <Typography>
-              Correo: {empleado.correo}
-            </Typography>
+            <TextField
+              fullWidth
+              label="Puesto"
+              value={puesto}
+              onChange={(e) => setPuesto(e.target.value)}
+              sx={{ mb: 2 }}
+            />
+
+            <TextField
+              fullWidth
+              label="Correo"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+              sx={{ mb: 2 }}
+            />
 
             <Button
+              fullWidth
               variant="contained"
-              sx={{ mt: 2, mr: 2 }}
-              onClick={() =>
-                editarEmpleado(
-                  empleado,
-                  index
-                )
-              }
+              onClick={guardarEmpleado}
             >
-              Editar
+              {editando ? "Actualizar" : "Guardar"}
             </Button>
+          </Card>
+        </Grid>
 
-            <Button
-              color="error"
-              variant="contained"
-              sx={{ mt: 2 }}
-              onClick={() =>
-                eliminarEmpleado(index)
-              }
-            >
-              Eliminar
-            </Button>
+        {/* LISTA */}
+        <Grid item xs={12} md={8}>
+          <Card sx={{ p: 2, borderRadius: 3 }}>
+            <Typography variant="h6" mb={2}>
+              Lista de empleados
+            </Typography>
+            <Divider sx={{ mb: 2 }} />
 
-          </CardContent>
+            {empleados.length === 0 ? (
+              <Typography color="text.secondary">
+                No hay empleados registrados
+              </Typography>
+            ) : (
+              empleados.map((empleado, index) => (
+                <Card
+                  key={index}
+                  sx={{
+                    mb: 2,
+                    p: 2,
+                    borderRadius: 3,
+                    background: "#fafafa",
+                  }}
+                >
+                  <Typography variant="h6">
+                    {empleado.nombre}
+                  </Typography>
 
-        </Card>
+                  <Typography color="text.secondary">
+                    {empleado.puesto}
+                  </Typography>
 
-      ))}
+                  <Typography variant="body2" mb={2}>
+                    {empleado.correo}
+                  </Typography>
 
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    sx={{ mr: 1 }}
+                    onClick={() => editarEmpleado(empleado, index)}
+                  >
+                    Editar
+                  </Button>
+
+                  <Button
+                    size="small"
+                    color="error"
+                    variant="outlined"
+                    onClick={() => eliminarEmpleado(index)}
+                  >
+                    Eliminar
+                  </Button>
+                </Card>
+              ))
+            )}
+          </Card>
+        </Grid>
+      </Grid>
     </div>
-
   );
-
 }

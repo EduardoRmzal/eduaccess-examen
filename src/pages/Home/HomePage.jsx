@@ -7,71 +7,74 @@ import {
   Stack,
   Card,
   CardContent,
-  Chip
+  Chip,
 } from "@mui/material";
 
 import BoltIcon from "@mui/icons-material/Bolt";
-import SensorsIcon from "@mui/icons-material/Sensors";
-import SecurityIcon from "@mui/icons-material/Security";
-import DeviceHubIcon from "@mui/icons-material/DeviceHub";
-import GasMeterIcon from "@mui/icons-material/GasMeter";
-import ThermostatIcon from "@mui/icons-material/Thermostat";
-import WaterDropIcon from "@mui/icons-material/WaterDrop";
+import SchoolIcon from "@mui/icons-material/School";
+import PeopleIcon from "@mui/icons-material/People";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+
 import { useNavigate } from "react-router-dom";
 
 export default function HomePage() {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ background: "#0f172a", minHeight: "100vh", color: "white" }}>
-
-      {/* HERO SECTION */}
+    <Box
+      sx={{
+        background: "#0b1220",
+        minHeight: "100vh",
+        color: "white",
+      }}
+    >
+      {/* HERO */}
       <Box
         sx={{
           background:
             "radial-gradient(circle at 20% 20%, rgba(59,130,246,0.35), transparent 40%), radial-gradient(circle at 80% 0%, rgba(99,102,241,0.35), transparent 40%), #020617",
-          py: { xs: 10, md: 16 }
+          py: { xs: 10, md: 16 },
         }}
       >
         <Container>
           <Grid container spacing={6} alignItems="center">
 
-            {/* TEXT */}
+            {/* TEXTO */}
             <Grid item xs={12} md={6}>
-              <Stack spacing={4}>
+              <Stack spacing={3}>
 
                 <Chip
-                  label="PÁGINA DE INICIO"
+                  label="PLATAFORMA EDUCATIVA"
                   sx={{
                     width: "fit-content",
                     background: "rgba(255,255,255,0.08)",
-                    color: "white"
+                    color: "white",
                   }}
                 />
 
                 <Typography
                   variant="h2"
                   sx={{
-                    fontWeight: 700,
-                    fontSize: { xs: "2.2rem", md: "3rem" },
-                    lineHeight: 1.2
+                    fontWeight: 800,
+                    fontSize: { xs: "2.2rem", md: "3.2rem" },
+                    lineHeight: 1.2,
                   }}
                 >
-                  HOME
+                  EduAccess
                   <br />
-                  EduAccess 
+                  Aprende sin límites
                 </Typography>
 
                 <Typography
-                  variant="h6"
-                  sx={{ opacity: 0.75, maxWidth: 500 }}
+                  sx={{
+                    opacity: 0.75,
+                    maxWidth: 520,
+                    fontSize: "1.05rem",
+                  }}
                 >
-                  EduAccess es una plataforma educativa diseñada para 
-                  facilitar el acceso a recursos de aprendizaje de forma 
-                  rápida, sencilla y organizada. Su objetivo es ayudar a 
-                  estudiantes a encontrar información, materiales y herramientas 
-                  académicas en un solo lugar, mejorando su experiencia de 
-                  estudio y promoviendo el aprendizaje autónomo.
+                  Plataforma diseñada para centralizar recursos educativos,
+                  mejorar el acceso a materiales de estudio y facilitar la
+                  organización del aprendizaje de estudiantes.
                 </Typography>
 
                 <Stack direction="row" spacing={2}>
@@ -81,51 +84,69 @@ export default function HomePage() {
                     startIcon={<BoltIcon />}
                     onClick={() => navigate("/dashboard")}
                   >
-                    Abrir Dashboard
+                    Ir al sistema
                   </Button>
 
                   <Button
                     variant="outlined"
                     size="large"
-                    sx={{ color: "white", borderColor: "rgba(255,255,255,0.4)" }}
+                    sx={{
+                      color: "white",
+                      borderColor: "rgba(255,255,255,0.3)",
+                    }}
                   >
-                    Ver más...
+                    Explorar
                   </Button>
                 </Stack>
               </Stack>
             </Grid>
 
-            {/* IOT VISUAL CARD */}
+            {/* STATS CARD */}
             <Grid item xs={12} md={6}>
               <Card
                 sx={{
                   background: "rgba(255,255,255,0.05)",
-                  backdropFilter: "blur(10px)",
-                  borderRadius: 4
+                  backdropFilter: "blur(12px)",
+                  borderRadius: 4,
+                  p: 2,
                 }}
               >
                 <CardContent>
-                  <Stack spacing={3}>
+                  <Typography variant="h6" mb={2}>
+                    Métricas del sistema
+                  </Typography>
 
-                    <Typography variant="h6">Datos</Typography>
-
-                    <Grid container spacing={2}>
-
-                      <Grid item xs={4}>
-                        <SensorCard
-                          icon={<GasMeterIcon />}
-                          label="Usuarios"
-                          value="50,000"
-                        />
-                      </Grid>
-
+                  <Grid container spacing={2}>
+                    <Grid item xs={4}>
+                      <SensorCard
+                        icon={<PeopleIcon />}
+                        label="Usuarios"
+                        value="1,200"
+                        color="#1976d2"
+                      />
                     </Grid>
 
-                  </Stack>
+                    <Grid item xs={4}>
+                      <SensorCard
+                        icon={<SchoolIcon />}
+                        label="Cursos"
+                        value="85"
+                        color="#2e7d32"
+                      />
+                    </Grid>
+
+                    <Grid item xs={4}>
+                      <SensorCard
+                        icon={<MenuBookIcon />}
+                        label="Recursos"
+                        value="500+"
+                        color="#ed6c02"
+                      />
+                    </Grid>
+                  </Grid>
                 </CardContent>
               </Card>
             </Grid>
-
           </Grid>
         </Container>
       </Box>
@@ -136,35 +157,53 @@ export default function HomePage() {
 
           <Grid item xs={12} md={4}>
             <FeatureCard
-              icon={<SensorsIcon sx={{ fontSize: 40 }} />}
-              title="Real‑Time Monitoring"
-              text="Observe sensor data streams from your home environment instantly."
+              icon={<SchoolIcon sx={{ fontSize: 40 }} />}
+              title="Aprendizaje centralizado"
+              text="Todo el material educativo organizado en un solo lugar."
+            />
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <FeatureCard
+              icon={<PeopleIcon sx={{ fontSize: 40 }} />}
+              title="Acceso para estudiantes"
+              text="Diseñado para facilitar la navegación y el acceso rápido."
+            />
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <FeatureCard
+              icon={<MenuBookIcon sx={{ fontSize: 40 }} />}
+              title="Recursos educativos"
+              text="Material actualizado para mejorar el aprendizaje autónomo."
             />
           </Grid>
 
         </Grid>
       </Container>
-
     </Box>
   );
 }
 
-/* SENSOR STATUS CARD */
-function SensorCard({ icon, label, value }) {
+/* CARD ESTADÍSTICAS */
+function SensorCard({ icon, label, value, color }) {
   return (
     <Card
       sx={{
         background: "rgba(255,255,255,0.04)",
         textAlign: "center",
-        borderRadius: 3
+        borderRadius: 3,
+        borderTop: `3px solid ${color}`,
       }}
     >
       <CardContent>
         <Stack spacing={1} alignItems="center">
-          {icon}
+          <Box sx={{ color }}>{icon}</Box>
+
           <Typography variant="body2" sx={{ opacity: 0.7 }}>
             {label}
           </Typography>
+
           <Typography variant="h6" fontWeight={600}>
             {value}
           </Typography>
@@ -183,7 +222,10 @@ function FeatureCard({ icon, title, text }) {
         background: "rgba(255,255,255,0.04)",
         borderRadius: 4,
         transition: "0.3s",
-        '&:hover': { transform: 'translateY(-6px)' }
+        "&:hover": {
+          transform: "translateY(-6px)",
+          boxShadow: 8,
+        },
       }}
     >
       <CardContent>
