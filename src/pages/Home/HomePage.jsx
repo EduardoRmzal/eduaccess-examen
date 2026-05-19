@@ -59,14 +59,19 @@ export default function HomePage() {
                 >
                   HOME
                   <br />
-                  Nuestro sistema 
+                  EduAccess 
                 </Typography>
 
                 <Typography
                   variant="h6"
                   sx={{ opacity: 0.75, maxWidth: 500 }}
                 >
-                  Descripción...
+                  EduAccess es una plataforma educativa diseñada para 
+                  facilitar el acceso a recursos de aprendizaje de forma 
+                  rápida, sencilla y organizada. Su objetivo es ayudar a 
+                  estudiantes a encontrar información, materiales y herramientas 
+                  académicas en un solo lugar, mejorando su experiencia de 
+                  estudio y promoviendo el aprendizaje autónomo.
                 </Typography>
 
                 <Stack direction="row" spacing={2}>
